@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Harisha S — Research | Registered but Not Growing (Zenodo)</title>
+<meta name="description" content="Harisha S, B.Tech Artificial Intelligence and Data Science student at Saveetha Engineering College, Chennai. Read her published working paper 'Registered but Not Growing: Why Micro Enterprises with Growth Potential Do Not Cross to the Next Stage' — abstract, findings, gap matrix, conclusion, recommendations and references. DOI 10.5281/zenodo.25537687 on Zenodo.">
+<meta name="keywords" content="Harisha S, research, MSME, micro enterprises, compliance burden, credit gap, delayed payments, Udyam, formalisation, Viksit Bharat, Zenodo, Saveetha Engineering College">
+<meta name="author" content="Harisha S">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Registered but Not Growing — Harisha S">
+<meta property="og:description" content="Why micro enterprises with growth potential do not cross to the next stage. Findings, gap matrix, conclusion with recommendations and references. Published on Zenodo, DOI 10.5281/zenodo.25537687.">
+<meta property="og:site_name" content="Harisha S — Research">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Registered but Not Growing — Harisha S">
+<meta name="twitter:description" content="Why micro enterprises with growth potential do not cross to the next stage. Read the full paper, conclusion, recommendations and references. DOI 10.5281/zenodo.25537687.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fcfcf9;
+  --surface:#ffffff;
+  --tint:#eef4f2;
+  --tint-warm:#fdf1e7;
+  --ink:#1c2422;
+  --ink-2:#3d4a47;
+  --muted:#687672;
+  --faint:#9aa8a4;
+  --line:#dde4e1;
+  --teal:#0f4c4a;
+  --teal-deep:#0a3634;
+  --teal-soft:#d7e8e4;
+  --coral:#d94f26;
+  --coral-soft:#fbe3d8;
+  --amber:#b97d14;
+  --amber-soft:#f6e8c8;
+  --header-bg:rgba(252,252,249,.92);
+  --shadow:0 1px 2px rgba(15,76,74,.05),0 14px 34px -24px rgba(15,76,74,.35);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0c1716;
+  --surface:#11201e;
+  --tint:#142824;
+  --tint-warm:#261a12;
+  --ink:#edf3f1;
+  --ink-2:#c3d2ce;
+  --muted:#93a7a2;
+  --faint:#647a75;
+  --line:#223633;
+  --teal:#5ec2b4;
+  --teal-deep:#a8ddd2;
+  --teal-soft:#173a35;
+  --coral:#ff8a5c;
+  --coral-soft:#3a2115;
+  --amber:#e6b95c;
+  --amber-soft:#33270f;
+  --header-bg:rgba(12,23,22,.92);
+  --shadow:none;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--teal-soft);color:var(--ink)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:4px}
+button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
+h1,h2,h3{margin:0;line-height:1.15;font-family:"Spectral",Georgia,serif;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+.col{max-width:700px;margin:0 auto;padding:0 24px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.muted{color:var(--muted)}
+
+/* header — a plain top bar, name on the left */
+header{
+  position:sticky;top:0;z-index:60;background:var(--header-bg);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-in{
+  max-width:700px;margin:0 auto;padding:14px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.wordmark{text-decoration:none;display:flex;align-items:baseline;gap:9px;min-width:0}
+.wordmark .name{font-family:"Spectral",Georgia,serif;font-weight:700;font-size:1.12rem;white-space:nowrap}
+.wordmark .dot{width:8px;height:8px;border-radius:50%;background:var(--coral);flex:none;align-self:center}
+.wordmark .what{color:var(--muted);font-size:.9rem;white-space:nowrap}
+nav.main{display:flex;align-items:center;gap:4px}
+nav.main a{
+  text-decoration:none;color:var(--muted);font-size:.95rem;font-weight:600;
+  padding:7px 12px;border-radius:999px;white-space:nowrap;
+  transition:color .15s ease,background .15s ease;
+}
+nav.main a:hover{color:var(--teal)}
+nav.main a.active{color:var(--teal-deep);background:var(--teal-soft)}
+.theme-btn{
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--muted);flex:none;
+  transition:color .15s ease,background .15s ease;
+}
+.theme-btn:hover{color:var(--teal);background:var(--tint)}
+.theme-btn svg{width:17px;height:17px}
+.theme-btn .sun{display:none}
+html[data-theme="dark"] .theme-btn .sun{display:block}
+html[data-theme="dark"] .theme-btn .moon{display:none}
+
+/* pages */
+.page{display:none;padding:64px 0 80px}
+.page.active{display:block;animation:pageIn .34s cubic-bezier(.22,1,.36,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.page-title{font-size:clamp(2.5rem,7vw,3.3rem)}
+.page-title em{font-style:italic;color:var(--teal)}
+.page-lede{margin-top:16px;color:var(--ink-2);font-size:1.08rem;max-width:36em}
+section.block{margin-top:60px}
+.block-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.block-head .rule{flex:1;height:1px;background:var(--line);align-self:center}
+.block-head h2{font-size:1.45rem}
+.block-head h2 .accent{color:var(--coral)}
+.block-sub{color:var(--muted);font-size:.97rem;margin-bottom:18px;max-width:36em}
+
+/* home hero */
+.hero{padding-top:14px}
+.status-line{display:flex;align-items:center;gap:9px;font-size:.93rem;color:var(--ink-2);font-weight:600}
+.status-dot{width:9px;height:9px;border-radius:50%;background:var(--coral);flex:none;box-shadow:0 0 0 4px var(--coral-soft)}
+.hero h1{font-size:clamp(3.2rem,10vw,4.7rem);line-height:1.02;margin-top:22px;font-weight:700}
+.hero h1 em{font-style:italic;font-weight:600;color:var(--teal)}
+.hero .role{margin-top:16px;color:var(--muted);font-weight:600;font-size:1rem}
+.hero .role .sep{color:var(--coral);padding:0 2px}
+.hero .intro{margin-top:26px;font-size:1.16rem;line-height:1.72;color:var(--ink-2);max-width:35em}
+.hero .intro strong{color:var(--ink)}
+.hero .intro .hl{background:linear-gradient(transparent 62%,var(--amber-soft) 62%);padding:0 2px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px;align-items:center}
+.btn-teal{
+  display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#fff;
+  text-decoration:none;font-weight:700;font-size:.97rem;border-radius:999px;padding:12px 24px;
+  border:1px solid var(--teal);transition:background .15s ease,border-color .15s ease;
+}
+html[data-theme="dark"] .btn-teal{color:#0c1716}
+.btn-teal:hover{background:var(--teal-deep);border-color:var(--teal-deep)}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:8px;color:var(--ink);
+  text-decoration:none;font-weight:700;font-size:.97rem;border-radius:999px;padding:12px 24px;
+  border:1px solid var(--line);background:var(--surface);
+  transition:border-color .15s ease,color .15s ease;
+}
+.btn-outline:hover{border-color:var(--coral);color:var(--coral)}
+.socials{display:flex;gap:6px;margin-top:30px;align-items:center;flex-wrap:wrap}
+.socials a{
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  color:var(--muted);font-weight:600;font-size:.93rem;
+  padding:8px 14px 8px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface);
+  transition:color .15s ease,border-color .15s ease;
+}
+.socials a:hover{color:var(--teal);border-color:var(--teal)}
+.socials svg{width:17px;height:17px;flex:none}
+
+/* research, in brief — three plain statements */
+.brief{border-top:1px solid var(--line);margin-top:56px}
+.brief-item{
+  display:grid;grid-template-columns:150px 1fr;gap:20px;
+  padding:22px 2px;border-bottom:1px solid var(--line);
+}
+.brief-item .k{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.8rem;font-weight:500;
+  color:var(--teal);padding-top:4px;
+}
+.brief-item:nth-child(2) .k{color:var(--coral)}
+.brief-item:nth-child(3) .k{color:var(--amber)}
+.brief-item p{color:var(--ink-2)}
+.brief-item strong{color:var(--ink)}
+
+/* entry panel to the research page */
+.entry-panel{
+  margin-top:56px;background:var(--teal);border-radius:20px;padding:38px 40px;color:#eaf4f1;
+}
+html[data-theme="dark"] .entry-panel{background:#123c38;color:#e6f2ef}
+.entry-panel h2{font-size:1.9rem;line-height:1.2}
+.entry-panel h2 em{font-style:italic;color:#f2b28f}
+.entry-panel p{margin-top:12px;color:#c8ddd8;max-width:32em}
+.entry-panel .go{
+  display:inline-flex;align-items:center;gap:8px;margin-top:24px;margin-right:10px;
+  background:#fff;color:var(--teal-deep);text-decoration:none;font-weight:700;font-size:.95rem;
+  border-radius:999px;padding:11px 22px;transition:opacity .15s ease;
+}
+.entry-panel .go:hover{opacity:.88}
+
+/* prose */
+.prose p{color:var(--ink-2);font-size:1.05rem;max-width:37em}
+.prose p + p{margin-top:16px}
+.prose strong{color:var(--ink)}
+
+/* honest empty states, ready for her works */
+.empty{
+  border:1px solid var(--line);border-radius:16px;background:var(--surface);
+  padding:30px 32px;box-shadow:var(--shadow);
+}
+.empty .tag{
+  display:inline-block;font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.76rem;font-weight:500;padding:4px 11px;border-radius:999px;
+  background:var(--coral-soft);color:var(--coral);
+}
+.empty .tag.teal{background:var(--teal-soft);color:var(--teal)}
+.empty .tag.amber{background:var(--amber-soft);color:var(--amber)}
+.empty h3{font-size:1.3rem;margin-top:16px}
+.empty p{color:var(--muted);margin-top:8px;max-width:34em}
+.empty-row{
+  display:flex;align-items:center;gap:16px;padding:20px 2px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  color:var(--muted);
+}
+.empty-row .dash{width:34px;height:1px;background:var(--faint);flex:none}
+.empty-row p{font-size:1rem}
+.empty-row .when{margin-left:auto;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.8rem;color:var(--faint);white-space:nowrap}
+
+.working-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.working-list li{
+  padding:16px 2px;border-bottom:1px solid var(--line);color:var(--ink-2);
+  display:flex;gap:14px;align-items:baseline;
+}
+.working-list li::before{
+  content:"";width:8px;height:8px;border-radius:50%;background:var(--teal);flex:none;
+  position:relative;top:-1px;
+}
+.working-list li:nth-child(2)::before{background:var(--coral)}
+.working-list li:nth-child(3)::before{background:var(--amber)}
+.working-list strong{color:var(--ink)}
+
+
+/* published paper */
+.paper{
+  border:1px solid var(--line);border-radius:20px;background:var(--surface);
+  padding:36px 38px;box-shadow:var(--shadow);
+}
+.paper-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.paper-meta .tag{
+  display:inline-block;font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.76rem;font-weight:500;padding:4px 11px;border-radius:999px;
+  background:var(--coral-soft);color:var(--coral);
+}
+.paper-meta .tag.teal{background:var(--teal-soft);color:var(--teal)}
+.paper-meta .tag.amber{background:var(--amber-soft);color:var(--amber)}
+.paper h3{font-size:clamp(1.65rem,4.6vw,2.15rem);line-height:1.22;margin-top:20px}
+.paper .byline{margin-top:14px;color:var(--muted);font-weight:600;font-size:.96rem}
+.paper .byline strong{color:var(--ink)}
+.paper .doi-line{margin-top:6px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.86rem;color:var(--teal);word-break:break-all}
+.paper .doi-line a{text-decoration:underline;text-underline-offset:4px}
+.paper h4{margin:28px 0 8px;font-size:.95rem;letter-spacing:.02em;color:var(--teal)}
+.paper .abstract{color:var(--ink-2);font-size:1.03rem;line-height:1.72}
+.keywords{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.keywords span{
+  font-size:.84rem;font-weight:600;color:var(--ink-2);
+  border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--tint);
+}
+.paper-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.stat{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:22px 24px}
+.stat .num{font-family:"Spectral",Georgia,serif;font-size:2rem;font-weight:700;line-height:1;color:var(--teal)}
+.stat:nth-child(2) .num{color:var(--coral)}
+.stat:nth-child(3) .num{color:var(--amber)}
+.stat:nth-child(4) .num{color:var(--coral)}
+.stat:nth-child(5) .num{color:var(--teal)}
+.stat p{color:var(--muted);font-size:.94rem;margin-top:9px;line-height:1.55}
+.finding-note{margin-top:22px;color:var(--ink-2);font-size:1.03rem;max-width:37em}
+.finding-note strong{color:var(--ink)}
+.gap-wrap{margin-top:8px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+table.gap{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
+table.gap th{
+  text-align:left;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.74rem;font-weight:500;
+  color:var(--teal);background:var(--tint);padding:13px 16px;border-bottom:1px solid var(--line);
+}
+table.gap td{padding:15px 16px;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:top}
+table.gap tr:last-child td{border-bottom:none}
+table.gap td:first-child{color:var(--ink);font-weight:700}
+.work-row{
+  display:flex;gap:18px;align-items:flex-start;padding:24px 2px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;
+}
+.work-row .year{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.84rem;color:var(--coral);padding-top:5px;flex:none}
+.work-row .body{flex:1;min-width:0}
+.work-row h3{font-size:1.22rem;line-height:1.3}
+.work-row .desc{color:var(--muted);font-size:.95rem;margin-top:5px}
+.work-row .arrow{color:var(--faint);flex:none;padding-top:4px;transition:transform .15s ease,color .15s ease}
+a.work-row:hover .arrow{color:var(--coral);transform:translate(2px,-2px)}
+.citation{
+  border:1px solid var(--line);border-radius:16px;background:var(--tint);
+  padding:26px 30px;color:var(--ink-2);font-size:.99rem;line-height:1.7;
+}
+.citation a{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:4px;word-break:break-all}
+
+/* full readable paper, conclusion, references, share */
+.full-text h3{font-size:1.28rem;margin:34px 0 10px}
+.full-text h3:first-child{margin-top:4px}
+.full-text p{color:var(--ink-2);font-size:1.05rem;line-height:1.75;max-width:37em}
+.full-text p + p{margin-top:14px}
+.full-text strong{color:var(--ink)}
+.full-text blockquote{
+  margin:20px 0;padding:20px 24px;background:var(--tint);border-radius:14px;
+  font-family:"Spectral",Georgia,serif;font-size:1.18rem;line-height:1.5;color:var(--teal-deep);
+}
+.share-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.share-row .share-label{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.8rem;color:var(--muted);margin-right:2px}
+.share-row a,.share-row button{
+  display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:700;font-size:.9rem;
+  padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);
+  transition:border-color .15s ease,color .15s ease;
+}
+.share-row a:hover,.share-row button:hover{border-color:var(--coral);color:var(--coral)}
+.conclusion-panel{
+  background:var(--tint-warm);border:1px solid var(--line);border-radius:20px;padding:36px 38px;
+}
+.conclusion-panel .lead{font-family:"Spectral",Georgia,serif;font-size:1.35rem;line-height:1.5;color:var(--ink)}
+.conclusion-panel .lead em{color:var(--coral)}
+.rec-list{list-style:none;counter-reset:rec;margin:28px 0 0;padding:0}
+.rec-list li{
+  counter-increment:rec;display:grid;grid-template-columns:42px 1fr;gap:16px;
+  padding:18px 0;border-top:1px solid var(--line);color:var(--ink-2);line-height:1.65;
+}
+.rec-list li::before{
+  content:counter(rec);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  background:var(--teal);color:#fff;font-family:"Spectral",Georgia,serif;font-weight:700;font-size:1.05rem;
+}
+html[data-theme="dark"] .rec-list li::before{color:#0c1716}
+.rec-list li:nth-child(2)::before{background:var(--coral)}
+.rec-list li:nth-child(3)::before{background:var(--amber)}
+.rec-list li:nth-child(4)::before{background:var(--coral)}
+.rec-list li:nth-child(5)::before{background:var(--teal)}
+.rec-list strong{color:var(--ink)}
+.conclusion-panel .close{margin-top:22px;color:var(--ink-2);line-height:1.7}
+.refs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.refs li{padding:16px 2px;border-bottom:1px solid var(--line);color:var(--ink-2);line-height:1.65}
+.refs em{color:var(--ink)}
+.citation-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+@media (max-width:600px){
+  .conclusion-panel{padding:28px 24px}
+  .rec-list li{grid-template-columns:36px 1fr;gap:12px}
+}
+
+/* contact rows */
+.rows{border-top:1px solid var(--line)}
+.row{
+  display:flex;gap:18px;align-items:center;padding:22px 2px;
+  border-bottom:1px solid var(--line);text-decoration:none;
+  transition:background .15s ease;
+}
+a.row:hover{background:var(--tint)}
+.row .chip{
+  width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center;
+  background:var(--teal-soft);color:var(--teal);
+}
+.row .chip.coral{background:var(--coral-soft);color:var(--coral)}
+.row .chip.amber{background:var(--amber-soft);color:var(--amber)}
+.row .chip svg{width:20px;height:20px}
+.row .body{flex:1;min-width:0}
+.row .kind{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem;color:var(--muted)}
+.row h3{font-size:1.18rem;margin-top:2px;word-break:break-all}
+.row .desc{color:var(--muted);font-size:.94rem;margin-top:2px}
+.row .arrow{color:var(--faint);flex:none;transition:transform .15s ease,color .15s ease}
+a.row:hover .arrow{color:var(--coral);transform:translate(2px,-2px)}
+
+.contact-panel{
+  margin-top:60px;background:var(--tint-warm);border:1px solid var(--line);
+  border-radius:20px;padding:38px 40px;
+}
+.contact-panel h2{font-size:1.9rem}
+.contact-panel h2 em{font-style:italic;color:var(--coral)}
+.contact-panel p{color:var(--ink-2);margin-top:12px;max-width:32em}
+.contact-panel .mail{
+  display:inline-block;margin-top:20px;font-size:clamp(1.05rem,3.6vw,1.35rem);font-weight:700;
+  color:var(--teal);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;
+  word-break:break-all;
+}
+.contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn-coral{
+  display:inline-flex;align-items:center;gap:8px;background:var(--coral);color:#fff;
+  font-weight:700;font-size:.95rem;border-radius:999px;padding:11px 22px;border:1px solid var(--coral);
+  transition:opacity .15s ease;
+}
+html[data-theme="dark"] .btn-coral{color:#241109}
+.btn-coral:hover{opacity:.88}
+
+footer{border-top:1px solid var(--line)}
+.footer-in{
+  max-width:700px;margin:0 auto;
+  padding:26px 24px calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  color:var(--muted);font-size:.9rem;
+}
+.footer-in .f-name{font-family:"Spectral",Georgia,serif;font-weight:700;color:var(--ink)}
+.footer-in nav{display:flex;gap:20px;flex-wrap:wrap}
+.footer-in nav a{color:var(--muted);text-decoration:none;font-weight:600}
+.footer-in nav a:hover{color:var(--teal)}
+
+.toast{
+  position:fixed;left:50%;z-index:90;pointer-events:none;
+  bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,70px);opacity:0;
+  background:var(--teal-deep);color:#fff;font-weight:700;font-size:.93rem;
+  padding:11px 22px;border-radius:999px;box-shadow:var(--shadow);
+  transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .28s;max-width:92vw;text-align:center;
+}
+html[data-theme="dark"] .toast{background:var(--teal-soft);color:var(--ink)}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+@media (max-width:600px){
+  .page{padding:44px 0 60px}
+  .header-in{padding:12px 16px}
+  .wordmark .what{display:none}
+  nav.main a{padding:7px 9px;font-size:.92rem}
+  .col{padding:0 20px}
+  .brief-item{grid-template-columns:1fr;gap:5px;padding:20px 2px}
+  .entry-panel,.contact-panel{padding:30px 26px}
+  .empty{padding:26px 24px}
+  .paper{padding:28px 24px}
+  .stats{grid-template-columns:1fr}
+  .citation{padding:24px}
+  table.gap thead{display:none}
+  table.gap,table.gap tbody,table.gap tr,table.gap td{display:block;width:100%}
+  table.gap tr{padding:8px 0;border-bottom:1px solid var(--line)}
+  table.gap tr:last-child{border-bottom:none}
+  table.gap td{border-bottom:none;padding:7px 18px}
+  table.gap td::before{
+    content:attr(data-label);display:block;
+    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72rem;color:var(--teal);margin-bottom:2px;
+  }
+  section.block{margin-top:48px}
+  .empty-row .when{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+@media print{
+  header,.toast{display:none!important}
+  .page{display:block!important;padding:24px 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-in">
+    <a class="wordmark" href="#/">
+      <span class="name">Harisha S</span>
+      <span class="dot" aria-hidden="true"></span>
+      <span class="what">research</span>
+    </a>
+    <nav class="main" aria-label="Main pages">
+      <a href="#/" data-route="home">Home</a>
+      <a href="#/research" data-route="research">Research</a>
+      <a href="#/contact" data-route="contact">Contact</a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch colour theme">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="app">
+
+<!-- ================= HOME ================= -->
+<section class="page" id="page-home" aria-label="Home">
+  <div class="col">
+    <div class="hero">
+      <p class="status-line"><span class="status-dot" aria-hidden="true"></span> Open to research opportunities</p>
+      <h1>Harisha S,<br><em>researcher</em>.</h1>
+      <p class="role">B.Tech, Artificial Intelligence &amp; Data Science <span class="sep">·</span> Saveetha Engineering College, Chennai</p>
+      <p class="intro">I&rsquo;m a student, and <strong>research is the part I keep coming back to</strong>. People who know me say it is my strength — stronger than anything else I do. I research questions I am genuinely curious about, <span class="hl">across technology, business and society</span> — whatever I want to understand properly, I read and dig into it. This website is only for that: my research, and what I&rsquo;m working on.</p>
+      <div class="hero-actions">
+        <a class="btn-teal" href="#/research">Go to my research →</a>
+        <a class="btn-outline" href="#/contact">Contact me</a>
+      </div>
+      <div class="socials">
+        <a href="mailto:harishanaga17@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Email</a>
+        <a href="https://github.com/Harisha1708" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/harisha-s-/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="brief" aria-label="My research, in brief">
+      <div class="brief-item">
+        <span class="k">interested in</span>
+        <p><strong>Research itself.</strong> If a topic genuinely interests me, I stay with it and keep asking why — that curiosity is where my work starts.</p>
+      </div>
+      <div class="brief-item">
+        <span class="k">keeps pulling me back</span>
+        <p><strong>Everything that interests me.</strong> Technology, business, society — if a question pulls me in, I read about it and follow it wherever it leads. Business is one of my interests, not the only one.</p>
+      </div>
+      <div class="brief-item">
+        <span class="k">on this website</span>
+        <p><strong>My published research.</strong> My working paper on why micro enterprises do not cross to the next stage is published on Zenodo with a DOI, and featured on the Research page.</p>
+      </div>
+    </div>
+
+    <div class="entry-panel">
+      <h2>Registered but<br><em>not growing</em>.</h2>
+      <p>My working paper asks why micro enterprises with growth potential do not cross to the next stage. Read the full paper here — findings, gap matrix, conclusion with recommendations and references — or on Zenodo, where the PDF is free to download. Published December 2026.</p>
+      <a class="go" href="#/research">Read the full paper →</a>
+      <a class="go" href="https://zenodo.org/records/25537687" target="_blank" rel="noopener">Read / download on Zenodo ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESEARCH ================= -->
+<section class="page" id="page-research" aria-label="Research">
+  <div class="col">
+    <h1 class="page-title">My <em>research</em></h1>
+    <p class="page-lede">What I research and what I&rsquo;m working on — nothing else. My first working paper is published on Zenodo and featured below.</p>
+
+    <section class="block" aria-label="My research interest">
+      <div class="block-head"><h2>My research interest<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
+      <div class="prose">
+        <p>I&rsquo;m a <strong>student</strong> of Artificial Intelligence &amp; Data Science, and research is my interest. Friends and people around me have told me research is my strength, and I&rsquo;m taking that seriously.</p>
+        <p>I research <strong>questions I am genuinely curious about</strong> — across technology, business and society. Interest is what keeps me going deep, and I read widely about whatever I want to understand. My published work is below.</p>
+      </div>
+    </section>
+
+    <section class="block" aria-label="What I am working on">
+      <div class="block-head"><h2>What I&rsquo;m working on<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
+      <ul class="working-list">
+        <li><span><strong>Working through the research process</strong> — choosing a question, reading properly, testing an idea, and writing the finding down.</span></li>
+        <li><span><strong>Reading widely across topics</strong> — technology, business and society — and following the questions that genuinely interest me.</span></li>
+        <li><span><strong>Building on my published MSME research</strong> — the gap between fragmented schemes and an owner&rsquo;s actual growth decision.</span></li>
+      </ul>
+    </section>
+
+    <section class="block" aria-label="Featured research">
+      <div class="block-head"><h2>Featured research<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
+      <p class="block-sub">My published working paper, December 2026.</p>
+      <article class="paper">
+        <div class="paper-meta">
+          <span class="tag">working paper</span>
+          <span class="tag teal">Zenodo</span>
+          <span class="tag amber">December 2026</span>
+        </div>
+        <h3>Registered but Not Growing: Why Micro Enterprises with Growth Potential Do Not Cross to the Next Stage</h3>
+        <p class="byline"><strong>Harisha S</strong> · B.Tech, Artificial Intelligence &amp; Data Science, Saveetha Engineering College, Chennai</p>
+        <p class="doi-line">DOI: <a href="https://doi.org/10.5281/zenodo.25537687" target="_blank" rel="noopener">10.5281/zenodo.25537687</a></p>
+        <h4>Abstract</h4>
+        <p class="abstract">India offers micro, small and medium enterprises (MSMEs) many opportunities to expand: collateral-free credit, delayed-payment protection, government procurement access and modernisation support. Yet 99.31% of registered MSMEs remain micro. This research asks why micro enterprises with growth potential do not cross to the next stage. Using published surveys and reports — SIDBI&rsquo;s nationwide survey of 2,097 MSMEs, NITI Aayog, TeamLease RegTech, the Economic Survey and Ministry of MSME data — it finds owners are trapped in a loop: 35% of surveyed micro enterprises remain unregistered due to low awareness and fear of regulatory scrutiny; only about 41% of registered MSMEs have ever accessed formal credit, with collateral, credit history and high interest rates blocking the rest; about ₹8.1 lakh crore is locked in delayed payments; and a typical manufacturing MSME carries 1,450+ compliance obligations costing ₹13–17 lakh a year. Schemes exist, but fragmented and under-utilised. Staying micro is therefore a safe decision, not a failure. The paper closes with a gap matrix — problem, existing solution, where it fails, and the real gap — and recommendations to connect solutions to the owner&rsquo;s actual growth decision.</p>
+        <div class="keywords" aria-label="Keywords">
+          <span>MSME</span><span>micro enterprises</span><span>compliance burden</span><span>credit gap</span><span>delayed payments</span><span>Udyam</span><span>formalisation</span><span>Viksit Bharat</span>
+        </div>
+        <div class="paper-actions">
+          <a class="btn-teal" href="https://zenodo.org/records/25537687" target="_blank" rel="noopener">Read on Zenodo ↗</a>
+          <a class="btn-outline" href="https://zenodo.org/records/25537687" target="_blank" rel="noopener">Download PDF on Zenodo ↓</a>
+          <a class="btn-outline" href="https://doi.org/10.5281/zenodo.25537687" target="_blank" rel="noopener">Open DOI ↗</a>
+        </div>
+        <div class="share-row" aria-label="Share this paper">
+          <span class="share-label">share this paper</span>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fdoi.org%2F10.5281%2Fzenodo.25537687" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://wa.me/?text=Registered%20but%20Not%20Growing%20%E2%80%94%20Harisha%20S%0Ahttps%3A%2F%2Fdoi.org%2F10.5281%2Fzenodo.25537687" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://twitter.com/intent/tweet?text=Registered%20but%20Not%20Growing%3A%20Why%20Micro%20Enterprises%20with%20Growth%20Potential%20Do%20Not%20Cross%20to%20the%20Next%20Stage%20%E2%80%94%20Harisha%20S&amp;url=https%3A%2F%2Fdoi.org%2F10.5281%2Fzenodo.25537687" target="_blank" rel="noopener">X</a>
+          <button type="button" data-copy="https://doi.org/10.5281/zenodo.25537687" data-copy-label="DOI copied">Copy DOI</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="block" aria-label="The paper in full">
+      <div class="block-head"><h2>The paper in full<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
+      <p class="block-sub">Read it here, plainly — introduction, method, findings, gap matrix, conclusion with recommendations, and references. The PDF is free to download on Zenodo.</p>
+      <div class="full-text">
+        <h3>1. Introduction</h3>
+        <p>MSMEs contribute about <strong>31.1% of India&rsquo;s GDP</strong>, around 48.58% of exports, and livelihoods for roughly 32.8 crore people — the second-largest source of employment after agriculture. For Viksit Bharat 2047, MSMEs will need to contribute far more and create millions more jobs.</p>
+        <p>The structure, however, is stuck at the bottom. Micro enterprises are <strong>99.31% of registered MSMEs</strong>; small are 0.64% and medium 0.05%. By activity, trading units are the largest share, followed by services and manufacturing.</p>
+        <p>This does not mean 99% of micro enterprises failed to become small. The research question is narrower and more useful:</p>
+        <blockquote>Among micro enterprises that have growth potential or have attempted to expand, what prevents them from crossing to the next stage?</blockquote>
+
+        <h3>2. Method</h3>
+        <p>This is <strong>secondary-data research</strong>. Ten questions an owner survey would ask — registration, benefit awareness, expansion intention, loan experience, payment delays, compliance cost and scheme knowledge — were answered from published evidence: SIDBI (2025) survey of 2,097 MSMEs across 19 sectors, NITI Aayog with the Institute for Competitiveness (2025), TeamLease RegTech, <em>Decoding Compliance for Manufacturing MSMEs in India</em> (2025), the Economic Survey 2025–26, and Ministry of MSME / Udyam data. Findings were cross-checked across sources; where estimates differ (for example, the credit gap), ranges are reported.</p>
+
+        <h3>3. Findings</h3>
+        <h3>3.1 Registration without full participation</h3>
+        <p>Registrations rose from 2.5 crore (March 2024) to over 6.2 crore (March 2025) through Udyam and Udyam Assist. Yet SIDBI found about <strong>35% of surveyed micro enterprises remain unregistered</strong>, primarily due to lack of awareness of benefits and apprehension about regulatory scrutiny. Among registered units, benefit utilisation — CGTMSE credit, Samadhaan protection, tender preferences — remains well below eligibility. Registration is rising; participation is not rising at the same speed.</p>
+
+        <h3>3.2 The credit wall</h3>
+        <p>SIDBI estimates an addressable credit gap of about <strong>₹30 lakh crore</strong> (formal supply about ₹34 lakh crore against demand of about ₹64 lakh crore). Only about <strong>41% of registered MSMEs have ever accessed formal credit</strong>. Of those seeking credit, 13% were declined for insufficient collateral, 14% cited limited credit history, and 22% were discouraged by high interest rates before applying. Micro enterprises rely on informal credit at 12%, versus 2–3% for small and medium units. An unregistered firm cannot access formal credit or schemes; a firm without credit has little incentive to bear the cost of registration. The loop closes on itself.</p>
+
+        <h3>3.3 Delayed payments lock working capital</h3>
+        <p>Buyers must pay micro and small suppliers within 45 days. In practice, <strong>average invoice payment takes about 73 days</strong> although most invoices carry 0–30 day terms, and micro enterprises wait the longest. The Economic Survey 2025–26 estimates about <strong>₹8.1 lakh crore locked in delayed payments</strong>. A supplier paid late is effectively giving the buyer an interest-free loan, then borrowing informally to pay wages and buy material. Delayed payment is therefore not a separate problem from credit — it creates the credit need.</p>
+
+        <h3>3.4 Compliance eats the owner</h3>
+        <p>A typical single-unit manufacturing MSME faces <strong>over 1,450 regulatory obligations a year</strong> across labour, finance, safety and commercial laws — GST, EPF, factory inspection, pollution certificate, labour registers, TDS, shop licence and more — with 59 types of inspectors, 48 registers and 486 imprisonment clauses, many for procedural lapses. FY2024–25 alone saw 9,331 regulatory updates. No small owner can track this alone, so they hire CAs, company secretaries and consultants, costing <strong>₹13–17 lakh a year</strong>. Time and money meant for new products goes into documents; productivity is lost in cost and in attention. Researchers call this a &ldquo;formalisation tax&rdquo;: the moment a business grows and becomes formal, hundreds of compliances apply overnight, so staying small is a survival decision.</p>
+
+        <h3>3.5 Schemes exist; utilisation lags</h3>
+        <p>Government direction is correct: Udyam benefits, CGTMSE collateral-free loans up to ₹10 crore, 45-day payment protection through Samadhaan, RAMP modernisation support, GeM market access. But uptake is uneven — GeM is growing, CGTMSE uptake is low and needs awareness and bank push — and studies find awareness and utilisation remain the biggest gaps. Portal glitches, data mismatches, Aadhaar dependency and coordination failures mean schemes exist on paper while small enterprises still face difficulties.</p>
+      </div>
+    </section>
+
+    <section class="block" aria-label="Key findings">
+      <div class="block-head"><h2>Key findings<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
+      <p class="block-sub">What the evidence shows, in plain words.</p>
+      <div class="stats">
+        <div class="stat"><p class="num">99.31%</p><p>of registered MSMEs remain micro — small are 0.64%, medium 0.05%.</p></div>
+        <div class="stat"><p class="num">35%</p><p>of surveyed micro enterprises remain unregistered, mainly from low awareness and fear of regulatory scrutiny.</p></div>
+        <div class="stat"><p class="num">41%</p><p>of registered MSMEs have ever accessed formal credit; collateral, credit history and interest rates block the rest.</p></div>
+        <div class="stat"><p class="num">₹8.1 lakh crore</p><p>locked in delayed payments, squeezing the working capital owners need to expand.</p></div>
+        <div class="stat"><p class="num">1,450+</p><p>compliance obligations a year for a typical manufacturing MSME, costing ₹13–17 lakh annually.</p></div>
+      </div>
+      <p class="finding-note"><strong>The finding in one line:</strong> owners are not failing to grow because opportunities don&rsquo;t exist — they are trapped in a loop of non-registration, denied credit, late payment and compliance burden, so staying micro is the safe decision.</p>
+    </section>
+
+    <section class="block" aria-label="Gap matrix">
+      <div class="block-head"><h2>The gap matrix<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
+      <p class="block-sub">Problem → existing solution → where it fails → the real gap. The bigger gap is between these fragmented solutions and the actual growth decision an owner is trying to make.</p>
+      <div class="gap-wrap">
+        <table class="gap">
+          <thead><tr><th>Problem</th><th>Existing solution</th><th>Where it fails</th><th>Real gap</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Problem">Fear of formalisation</td><td data-label="Existing solution">Free Udyam registration</td><td data-label="Where it fails">35% of surveyed micro enterprises still unregistered</td><td data-label="Real gap">Trust and benefit communication, not registration cost</td></tr>
+            <tr><td data-label="Problem">No collateral or credit history</td><td data-label="Existing solution">CGTMSE collateral-free loans</td><td data-label="Where it fails">Low uptake; bank underwriting still rejects</td><td data-label="Real gap">Cash-flow-based lending and application support</td></tr>
+            <tr><td data-label="Problem">Delayed payments</td><td data-label="Existing solution">45-day rule, Samadhaan, TReDS</td><td data-label="Where it fails">₹8.1 lakh crore still locked; fear of losing the buyer</td><td data-label="Real gap">Enforcement without relationship damage</td></tr>
+            <tr><td data-label="Problem">Compliance burden</td><td data-label="Existing solution">Digital portals, simplification</td><td data-label="Where it fails">1,450+ obligations; ₹13–17 lakh a year</td><td data-label="Real gap">Burden calculation before new rules; state harmonisation</td></tr>
+            <tr><td data-label="Problem">Market access</td><td data-label="Existing solution">GeM, export support</td><td data-label="Where it fails">Low awareness; digital adoption lag</td><td data-label="Real gap">Guided onboarding in local languages</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" aria-label="Conclusion and recommendations">
+      <div class="block-head"><h2>Conclusion &amp; recommendations<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
+      <p class="block-sub">Every research work should end here: what it found, and what should change.</p>
+      <div class="conclusion-panel">
+        <p class="lead">Owners are not failing to grow because opportunities do not exist. They are trapped in a loop — unregistered or under-utilising schemes, denied credit, paid late, and burdened by compliance — so <em>staying micro is the safe decision</em>.</p>
+        <ol class="rec-list">
+          <li><span><strong>Calculate burden before regulating.</strong> Before adding any new rule, government should calculate its time and financial burden on MSMEs; if cost exceeds benefit, simplify or avoid the rule.</span></li>
+          <li><span><strong>Copy best practices across states.</strong> Find the highest-burden areas (land, labour, transport), compare states, and adopt easier rules where they exist.</span></li>
+          <li><span><strong>Connect solutions to the growth decision.</strong> One guided path for an owner who wants to expand — registration, credit, payment protection and market access together — instead of separate portals.</span></li>
+          <li><span><strong>Cash-flow-based credit.</strong> Lend against receivables and transaction data, not only collateral and history.</span></li>
+          <li><span><strong>Awareness in the owner&rsquo;s language.</strong> Local-language, sector-specific onboarding and help desks, so schemes are understood and trusted.</span></li>
+        </ol>
+        <p class="close">The solution is not building another AI platform; those already exist. The need is connecting <strong>problem → existing solution → where it fails → the real gap</strong>, and closing that gap for owners ready to grow.</p>
+        <div class="paper-actions">
+          <a class="btn-teal" href="https://zenodo.org/records/25537687" target="_blank" rel="noopener">Download the PDF on Zenodo ↓</a>
+          <button class="btn-outline" type="button" data-copy="https://doi.org/10.5281/zenodo.25537687" data-copy-label="DOI copied">Copy DOI</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-label="References">
+      <div class="block-head"><h2>References<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
+      <p class="block-sub">The published evidence this research is built on.</p>
+      <ul class="refs">
+        <li>SIDBI (2025). <em>Understanding Indian MSME Sector: Progress and Challenges</em> (survey of 2,097 MSMEs, with CRISIL Intelligence).</li>
+        <li>NITI Aayog &amp; Institute for Competitiveness (2025). <em>Enhancing Competitiveness of MSMEs in India</em>.</li>
+        <li>TeamLease RegTech (2025). <em>Decoding Compliance for Manufacturing MSMEs in India</em>.</li>
+        <li>Economic Survey 2025–26, Government of India.</li>
+        <li>Ministry of MSME / Udyam Registration Portal data.</li>
+        <li>TransUnion CIBIL &amp; SIDBI, MSME Pulse Report.</li>
+      </ul>
+    </section>
+
+    <section class="block" aria-label="Research works">
+      <div class="block-head"><h2>Research works<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
+      <p class="block-sub">Each completed work, newest first.</p>
+      <a class="work-row" href="https://zenodo.org/records/25537687" target="_blank" rel="noopener">
+        <span class="year">2026</span>
+        <span class="body"><h3>Registered but Not Growing: Why Micro Enterprises with Growth Potential Do Not Cross to the Next Stage</h3><span class="desc">Working paper · Zenodo · DOI 10.5281/zenodo.25537687</span></span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </section>
+
+    <section class="block" aria-label="Papers and citation">
+      <div class="block-head"><h2>How to cite<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
+      <p class="block-sub">The paper is openly available on Zenodo under CC BY 4.0.</p>
+      <p class="citation" id="citationText">Harisha S (2026). <em>Registered but Not Growing: Why Micro Enterprises with Growth Potential Do Not Cross to the Next Stage.</em> Working paper, Zenodo. <a href="https://doi.org/10.5281/zenodo.25537687" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25537687</a></p>
+      <div class="citation-actions">
+        <button class="btn-teal" type="button" data-copy="Harisha S (2026). Registered but Not Growing: Why Micro Enterprises with Growth Potential Do Not Cross to the Next Stage. Working paper, Zenodo. https://doi.org/10.5281/zenodo.25537687" data-copy-label="Citation copied">Copy citation</button>
+        <a class="btn-outline" href="https://zenodo.org/records/25537687" target="_blank" rel="noopener">Read / download on Zenodo ↗</a>
+      </div>
+      <div class="share-row" aria-label="Share this paper">
+        <span class="share-label">share this paper</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fdoi.org%2F10.5281%2Fzenodo.25537687" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://wa.me/?text=Registered%20but%20Not%20Growing%20%E2%80%94%20Harisha%20S%0Ahttps%3A%2F%2Fdoi.org%2F10.5281%2Fzenodo.25537687" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://twitter.com/intent/tweet?text=Registered%20but%20Not%20Growing%3A%20Why%20Micro%20Enterprises%20with%20Growth%20Potential%20Do%20Not%20Cross%20to%20the%20Next%20Stage%20%E2%80%94%20Harisha%20S&amp;url=https%3A%2F%2Fdoi.org%2F10.5281%2Fzenodo.25537687" target="_blank" rel="noopener">X</a>
+        <button type="button" data-copy="https://doi.org/10.5281/zenodo.25537687" data-copy-label="DOI copied">Copy DOI</button>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="page" id="page-contact" aria-label="Contact">
+  <div class="col">
+    <h1 class="page-title">Get in <em>touch</em></h1>
+    <p class="page-lede">Email is the fastest way to reach me. I&rsquo;m open to research opportunities and conversations about research.</p>
+
+    <section class="block" aria-label="Ways to reach me" style="margin-top:44px">
+      <div class="rows">
+        <a class="row" href="mailto:harishanaga17@gmail.com">
+          <span class="chip coral" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+          <span class="body"><span class="kind">email</span><h3>harishanaga17@gmail.com</h3><span class="desc">For research opportunities and questions about my work.</span></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="row" href="https://github.com/Harisha1708" target="_blank" rel="noopener">
+          <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></span>
+          <span class="body"><span class="kind">github</span><h3>@Harisha1708</h3><span class="desc">Where my work is kept in the open.</span></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="row" href="https://www.linkedin.com/in/harisha-s-/" target="_blank" rel="noopener">
+          <span class="chip amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0Z"/></svg></span>
+          <span class="body"><span class="kind">linkedin</span><h3>Harisha S</h3><span class="desc">Connect with me there as well.</span></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="contact-panel">
+      <h2>Let&rsquo;s talk <em>research</em>.</h2>
+      <p>I take research seriously. If your work touches research, or a question worth digging into, I&rsquo;d like to hear from you.</p>
+      <a class="mail" href="mailto:harishanaga17@gmail.com">harishanaga17@gmail.com</a>
+      <div class="contact-actions">
+        <button class="btn-coral" type="button" data-copy-email>Copy email</button>
+        <a class="btn-outline" href="#/research">See my research</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="footer-in">
+    <span><span class="f-name">Harisha S</span> · Chennai, India</span>
+    <nav aria-label="Footer">
+      <a href="#/">Home</a>
+      <a href="#/research">Research</a>
+      <a href="#/contact">Contact</a>
+    </nav>
+    <span>© 2026 Harisha S</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* theme */
+  var root = document.documentElement;
+  function applyTheme(t){ root.setAttribute("data-theme", t); }
+  applyTheme(window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.getElementById("themeBtn").addEventListener("click", function(){
+    applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+
+  /* page views: Home, Research, Contact */
+  var routes = { "": "home", "/": "home", "/research": "research", "/contact": "contact" };
+  var titles = {
+    "home": "Harisha S — Research",
+    "research": "Research — Harisha S",
+    "contact": "Contact — Harisha S"
+  };
+
+  function routeFromHash(){
+    var h = window.location.hash.replace(/^#/, "");
+    if (h === "") h = "/";
+    return routes.hasOwnProperty(h) ? routes[h] : "home";
+  }
+
+  function showPage(name, moveFocus){
+    var pages = document.querySelectorAll(".page");
+    for (var i = 0; i < pages.length; i++){
+      pages[i].classList.toggle("active", pages[i].id === "page-" + name);
+    }
+    document.title = titles[name] || titles.home;
+    var links = document.querySelectorAll("[data-route]");
+    for (var j = 0; j < links.length; j++){
+      var on = links[j].getAttribute("data-route") === name;
+      links[j].classList.toggle("active", on);
+      if (on) links[j].setAttribute("aria-current", "page");
+      else links[j].removeAttribute("aria-current");
+    }
+    window.scrollTo(0, 0);
+    if (moveFocus){
+      var page = document.getElementById("page-" + name);
+      var heading = page ? page.querySelector("h1") : null;
+      if (heading){
+        heading.setAttribute("tabindex", "-1");
+        heading.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function goTo(path, push){
+    var name = routes.hasOwnProperty(path) ? routes[path] : "home";
+    if (push){
+      try { window.history.pushState({ page: name }, "", "#" + path); }
+      catch (err) { /* embedded preview may refuse; the page view still shifts */ }
+    }
+    showPage(name, true);
+  }
+
+  document.addEventListener("click", function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#/"]') : null;
+    if (!a) return;
+    var path = a.getAttribute("href").slice(1);
+    if (!routes.hasOwnProperty(path)) return;
+    e.preventDefault();
+    goTo(path, true);
+  });
+
+  window.addEventListener("popstate", function(){ showPage(routeFromHash(), true); });
+  window.addEventListener("hashchange", function(){ showPage(routeFromHash(), false); });
+
+  showPage(routeFromHash(), false);
+
+  /* copy email */
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2400);
+  }
+  function copyText(text, label){
+    function done(){ showToast(label); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ showToast(text); });
+    } else {
+      showToast(text);
+    }
+  }
+  var copyBtns = document.querySelectorAll("[data-copy-email]");
+  for (var k = 0; k < copyBtns.length; k++){
+    copyBtns[k].addEventListener("click", function(){
+      copyText("harishanaga17@gmail.com", "Email copied: harishanaga17@gmail.com");
+    });
+  }
+  var genericCopy = document.querySelectorAll("[data-copy]");
+  for (var m = 0; m < genericCopy.length; m++){
+    genericCopy[m].addEventListener("click", function(){
+      copyText(this.getAttribute("data-copy"), this.getAttribute("data-copy-label") || "Copied");
+    });
+  }
+})();
+</script>
+</body>
+</html>
