@@ -347,6 +347,53 @@ html[data-theme="dark"] .rec-list li::before{color:#0c1716}
   .rec-list li{grid-template-columns:36px 1fr;gap:12px}
 }
 
+
+/* separate paper boxes — one box per paper, scales to many papers */
+.papers-heading{margin-top:56px}
+.papers-list{display:grid;gap:26px;margin-top:22px}
+.paper-card{position:relative;overflow:hidden}
+.paper-card::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--teal)}
+.paper-card.accent-coral::before{background:var(--coral)}
+.paper-card.accent-amber::before{background:var(--amber)}
+.paper-card .paper-no{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.8rem;font-weight:500;color:var(--coral);letter-spacing:.04em}
+.paper-card.accent-coral .paper-no{color:var(--teal)}
+.paper-card h3 em{font-style:italic;color:var(--teal)}
+.paper-card.accent-coral h3 em{color:var(--coral)}
+.paper-card .short-abstract{color:var(--ink-2);font-size:1.02rem;line-height:1.7;margin-top:14px}
+.paper-card:hover{border-color:var(--teal)}
+.paper-card.accent-coral:hover{border-color:var(--coral)}
+/* home: two separate entry boxes, never one combined box */
+.paper-entries{display:grid;gap:22px;margin-top:56px}
+.paper-entry{border-radius:20px;padding:36px 38px;position:relative;overflow:hidden}
+.paper-entry.teal-box{background:var(--teal);color:#eaf4f1}
+html[data-theme="dark"] .paper-entry.teal-box{background:#123c38;color:#e6f2ef}
+.paper-entry.warm-box{background:var(--tint-warm);border:1px solid var(--line);color:var(--ink)}
+.paper-entry .paper-no{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.8rem;font-weight:500;letter-spacing:.04em}
+.paper-entry.teal-box .paper-no{color:#f2b28f}
+.paper-entry.warm-box .paper-no{color:var(--coral)}
+.paper-entry h2{font-size:1.9rem;line-height:1.2;margin-top:12px}
+.paper-entry.teal-box h2 em{font-style:italic;color:#f2b28f}
+.paper-entry.warm-box h2 em{font-style:italic;color:var(--coral)}
+.paper-entry p{margin-top:12px;max-width:32em}
+.paper-entry.teal-box p{color:#c8ddd8}
+.paper-entry.warm-box p{color:var(--ink-2)}
+.paper-entry .doi{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.84rem;margin-top:14px;word-break:break-all}
+.paper-entry .entry-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.paper-entry .go{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:.95rem;border-radius:999px;padding:11px 22px;transition:opacity .15s ease,border-color .15s ease,color .15s ease}
+.paper-entry.teal-box .go{background:#fff;color:var(--teal-deep)}
+.paper-entry.teal-box .go.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55)}
+.paper-entry.warm-box .go{background:var(--coral);color:#fff;border:1px solid var(--coral)}
+html[data-theme="dark"] .paper-entry.warm-box .go{color:#241109}
+.paper-entry.warm-box .go.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.paper-entry .go:hover{opacity:.88}
+/* single-paper view */
+.back-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:.95rem;color:var(--teal);margin-bottom:28px}
+.back-link:hover{color:var(--coral)}
+.paper-detail-head h1{font-size:clamp(2rem,5.6vw,2.7rem);line-height:1.18;margin-top:18px}
+.paper-detail-head h1 em{font-style:italic;color:var(--teal)}
+.paper-detail-head.accent-coral h1 em{color:var(--coral)}
+@media (max-width:600px){.paper-entry{padding:30px 26px}}
+
 /* contact rows */
 .rows{border-top:1px solid var(--line)}
 .row{
@@ -503,13 +550,27 @@ html[data-theme="dark"] .toast{background:var(--teal-soft);color:var(--ink)}
       </div>
     </div>
 
-    <div class="entry-panel">
-      <h2>Registered but<br><em>not growing</em>.</h2>
-      <p>My working paper asks why micro enterprises with growth potential do not cross to the next stage. Read the full paper here — findings, gap matrix, conclusion with recommendations and references — or on Zenodo, where the PDF is free to download. Published December 2026.</p>
-      <a class="go" href="#/research">Read the full papers →</a>
-      <a class="go" href="https://zenodo.org/records/25537687" target="_blank" rel="noopener">Read / download on Zenodo ↗</a>
-      <p style="margin-top:26px"><strong style="color:#fff">New — Reform on paper, burden at the gate.</strong> The same 15-worker factory in Tamil Nadu, Gujarat, Maharashtra and Karnataka: does the paperwork change when only the state changes? Published December 2026, DOI 10.5281/zenodo.25540545.</p>
-      <a class="go" href="https://zenodo.org/records/25540545" target="_blank" rel="noopener">Read the new paper on Zenodo ↗</a>
+    <div class="paper-entries" aria-label="My published papers">
+      <article class="paper-entry teal-box">
+        <p class="paper-no">PAPER 02 · NEWEST · DECEMBER 2026</p>
+        <h2>Reform on paper,<br><em>burden at the gate</em>.</h2>
+        <p>The same 15-worker factory in Tamil Nadu, Gujarat, Maharashtra and Karnataka: does the paperwork change when only the state changes? Licence timelines, validity, renewals and inspections — compared from official sources only.</p>
+        <p class="doi">DOI: 10.5281/zenodo.25540545</p>
+        <div class="entry-actions">
+          <a class="go" href="#/research/reform-on-paper">Read this paper →</a>
+          <a class="go ghost" href="https://zenodo.org/records/25540545" target="_blank" rel="noopener">Read / download on Zenodo ↗</a>
+        </div>
+      </article>
+      <article class="paper-entry warm-box">
+        <p class="paper-no">PAPER 01 · DECEMBER 2026</p>
+        <h2>Registered but<br><em>not growing</em>.</h2>
+        <p>Why micro enterprises with growth potential do not cross to the next stage — credit, delayed payments, compliance burden and the implementation gap, in one loop.</p>
+        <p class="doi">DOI: 10.5281/zenodo.25537687</p>
+        <div class="entry-actions">
+          <a class="go" href="#/research/registered-but-not-growing">Read this paper →</a>
+          <a class="go ghost" href="https://zenodo.org/records/25537687" target="_blank" rel="noopener">Read / download on Zenodo ↗</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -518,7 +579,7 @@ html[data-theme="dark"] .toast{background:var(--teal-soft);color:var(--ink)}
 <section class="page" id="page-research" aria-label="Research">
   <div class="col">
     <h1 class="page-title">My <em>research</em></h1>
-    <p class="page-lede">What I research and what I&rsquo;m working on — nothing else. My two working papers are published on Zenodo and featured below, newest first.</p>
+    <p class="page-lede">What I research and what I&rsquo;m working on — nothing else. My two working papers are published on Zenodo, each in its own box below, newest first. Open one to read it in full.</p>
 
     <section class="block" aria-label="My research interest">
       <div class="block-head"><h2>My research interest<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
@@ -537,19 +598,71 @@ html[data-theme="dark"] .toast{background:var(--teal-soft);color:var(--ink)}
       </ul>
     </section>
 
-    <section class="block" aria-label="Featured research">
-      <div class="block-head"><h2>Featured research<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
-      <p class="block-sub">My published working papers, December 2026 — newest first.</p>
-      <article class="paper">
-        <div class="paper-meta">
-          <span class="tag">working paper</span>
-          <span class="tag teal">Zenodo</span>
-          <span class="tag amber">December 2026</span>
-          <span class="tag teal">newest</span>
-        </div>
-        <h3>Reform on Paper, Burden at the Gate: How Compliance Differs for the Same Small Manufacturing Unit Across Four Indian States</h3>
-        <p class="byline"><strong>Harisha S</strong> · B.Tech, Artificial Intelligence &amp; Data Science, Saveetha Engineering College, Chennai</p>
-        <p class="doi-line">DOI: <a href="https://doi.org/10.5281/zenodo.25540545" target="_blank" rel="noopener">10.5281/zenodo.25540545</a></p>
+    <section class="block papers-heading" aria-label="My papers">
+      <div class="block-head"><h2>My papers<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
+      <p class="block-sub">Each paper in its own box, newest first. Open a paper to read it in full — abstract, findings, gap matrix, conclusion with recommendations, and references.</p>
+      <div class="papers-list">
+        <article class="paper paper-card">
+          <p class="paper-no">PAPER 02 · NEWEST</p>
+          <div class="paper-meta" style="margin-top:12px">
+            <span class="tag">working paper</span>
+            <span class="tag teal">Zenodo</span>
+            <span class="tag amber">December 2026</span>
+          </div>
+          <h3><em>Reform on Paper, Burden at the Gate</em>: How Compliance Differs for the Same Small Manufacturing Unit Across Four Indian States</h3>
+          <p class="byline"><strong>Harisha S</strong> · B.Tech, Artificial Intelligence &amp; Data Science, Saveetha Engineering College, Chennai</p>
+          <p class="doi-line">DOI: <a href="https://doi.org/10.5281/zenodo.25540545" target="_blank" rel="noopener">10.5281/zenodo.25540545</a></p>
+          <p class="short-abstract">Imagine the same small factory, with the same 15 workers, opening in Tamil Nadu, Gujarat, Maharashtra and Karnataka. The factory does not change — only the state changes. Does the government paperwork change too? Yes, a lot: licence timelines, validity, renewals and inspections differ, and the national BRAP reform category does not predict the burden an owner actually carries.</p>
+          <div class="keywords" aria-label="Keywords">
+            <span>MSME</span><span>compliance burden</span><span>factory licence</span><span>BRAP</span><span>ease of doing business</span><span>Tamil Nadu</span><span>Gujarat</span><span>Maharashtra</span><span>Karnataka</span>
+          </div>
+          <div class="paper-actions">
+            <a class="btn-teal" href="#/research/reform-on-paper">Read paper →</a>
+            <a class="btn-outline" href="https://zenodo.org/records/25540545" target="_blank" rel="noopener">Read on Zenodo ↗</a>
+            <a class="btn-outline" href="https://zenodo.org/records/25540545" target="_blank" rel="noopener">Download PDF ↓</a>
+          </div>
+        </article>
+
+        <article class="paper paper-card accent-coral">
+          <p class="paper-no">PAPER 01</p>
+          <div class="paper-meta" style="margin-top:12px">
+            <span class="tag">working paper</span>
+            <span class="tag teal">Zenodo</span>
+            <span class="tag amber">December 2026</span>
+          </div>
+          <h3><em>Registered but Not Growing</em>: Why Micro Enterprises with Growth Potential Do Not Cross to the Next Stage</h3>
+          <p class="byline"><strong>Harisha S</strong> · B.Tech, Artificial Intelligence &amp; Data Science, Saveetha Engineering College, Chennai</p>
+          <p class="doi-line">DOI: <a href="https://doi.org/10.5281/zenodo.25537687" target="_blank" rel="noopener">10.5281/zenodo.25537687</a></p>
+          <p class="short-abstract">India offers MSMEs many opportunities to expand, yet 99.31% of registered MSMEs remain micro. Owners are trapped in a loop — unregistered or under-using schemes, denied credit, paid late, and carrying 1,450+ compliance obligations a year — so staying micro is the safe decision, not a failure.</p>
+          <div class="keywords" aria-label="Keywords">
+            <span>MSME</span><span>micro enterprises</span><span>compliance burden</span><span>credit gap</span><span>delayed payments</span><span>Udyam</span><span>formalisation</span><span>Viksit Bharat</span>
+          </div>
+          <div class="paper-actions">
+            <a class="btn-teal" href="#/research/registered-but-not-growing">Read paper →</a>
+            <a class="btn-outline" href="https://zenodo.org/records/25537687" target="_blank" rel="noopener">Read on Zenodo ↗</a>
+            <a class="btn-outline" href="https://zenodo.org/records/25537687" target="_blank" rel="noopener">Download PDF ↓</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</section>
+
+
+<!-- ================= PAPER 02 ================= -->
+<section class="page" id="page-paper-reform" aria-label="Reform on Paper, Burden at the Gate">
+  <div class="col">
+    <a class="back-link" href="#/research">← Back to all research</a>
+    <article class="paper paper-card paper-detail-head">
+      <p class="paper-no">PAPER 02 · NEWEST</p>
+      <div class="paper-meta" style="margin-top:12px">
+        <span class="tag">working paper</span>
+        <span class="tag teal">Zenodo</span>
+        <span class="tag amber">December 2026</span>
+      </div>
+      <h1><em>Reform on Paper, Burden at the Gate</em>: How Compliance Differs for the Same Small Manufacturing Unit Across Four Indian States</h1>
+      <p class="byline"><strong>Harisha S</strong> · B.Tech, Artificial Intelligence &amp; Data Science, Saveetha Engineering College, Chennai</p>
+      <p class="doi-line">DOI: <a href="https://doi.org/10.5281/zenodo.25540545" target="_blank" rel="noopener">10.5281/zenodo.25540545</a></p>
         <h4>Abstract</h4>
         <p class="abstract">Imagine the same small factory, with the same 15 workers, opening in four different states: Tamil Nadu, Gujarat, Maharashtra and Karnataka. The factory does not change. Only the state changes. This paper asks a simple question: does the government paperwork change too? Using only official government sources, it compares the published time to get licences, how long licences remain valid, how often they must be renewed, and how often inspections happen. The answer is yes — the burden changes a lot. Maharashtra publishes a 7-day conditional factory licence for a non-hazardous unit, while Gujarat&rsquo;s portal publishes 90 days for the factory plan and 90 days for the licence. Tamil Nadu publishes pollution consent validity of 14 years for a Green-category unit, while Maharashtra publishes 3 years per term for Green. Gujarat requires fire renewal every 2 years with six-monthly inspection or mock drill after renewal; Maharashtra requires a fire Form B certificate every six months.</p>
         <p class="abstract" style="margin-top:14px">The paper then compares these owner-level facts with the national Business Reform Action Plan (BRAP) 2024 categories. Karnataka is a &ldquo;Fast Mover&rdquo; and the other three states are &ldquo;Aspirers&rdquo;, yet the licence timelines and validity an owner actually faces do not follow that order. In several cases, an owner cannot even verify the fee or validity from an official source. That missing information is itself part of the burden. Because some fee data could not be verified, this paper makes no fee or cost ranking. Its message is simple: reform should be measured not only by what governments announce, but by what an owner must repeatedly do at the factory gate.</p>
@@ -562,141 +675,10 @@ html[data-theme="dark"] .toast{background:var(--teal-soft);color:var(--ink)}
           <a class="btn-outline" href="https://doi.org/10.5281/zenodo.25540545" target="_blank" rel="noopener">Open DOI ↗</a>
           <button class="btn-outline" type="button" data-copy="Harisha S (2026). Reform on Paper, Burden at the Gate: How Compliance Differs for the Same Small Manufacturing Unit Across Four Indian States. Working paper, Zenodo. https://doi.org/10.5281/zenodo.25540545" data-copy-label="Citation copied">Copy citation</button>
         </div>
-        <div class="share-row" aria-label="Share this paper">
-          <span class="share-label">share this paper</span>
-          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fdoi.org%2F10.5281%2Fzenodo.25540545" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://wa.me/?text=Reform%20on%20Paper%2C%20Burden%20at%20the%20Gate%20%E2%80%94%20Harisha%20S%0Ahttps%3A%2F%2Fdoi.org%2F10.5281%2Fzenodo.25540545" target="_blank" rel="noopener">WhatsApp</a>
-          <a href="https://twitter.com/intent/tweet?text=Reform%20on%20Paper%2C%20Burden%20at%20the%20Gate%3A%20How%20Compliance%20Differs%20for%20the%20Same%20Small%20Manufacturing%20Unit%20Across%20Four%20Indian%20States%20%E2%80%94%20Harisha%20S&amp;url=https%3A%2F%2Fdoi.org%2F10.5281%2Fzenodo.25540545" target="_blank" rel="noopener">X</a>
-          <button type="button" data-copy="https://doi.org/10.5281/zenodo.25540545" data-copy-label="DOI copied">Copy DOI</button>
-        </div>
-      </article>
-      <article class="paper">
-        <div class="paper-meta">
-          <span class="tag">working paper</span>
-          <span class="tag teal">Zenodo</span>
-          <span class="tag amber">December 2026</span>
-        </div>
-        <h3>Registered but Not Growing: Why Micro Enterprises with Growth Potential Do Not Cross to the Next Stage</h3>
-        <p class="byline"><strong>Harisha S</strong> · B.Tech, Artificial Intelligence &amp; Data Science, Saveetha Engineering College, Chennai</p>
-        <p class="doi-line">DOI: <a href="https://doi.org/10.5281/zenodo.25537687" target="_blank" rel="noopener">10.5281/zenodo.25537687</a></p>
-        <h4>Abstract</h4>
-        <p class="abstract">India offers micro, small and medium enterprises (MSMEs) many opportunities to expand: collateral-free credit, delayed-payment protection, government procurement access and modernisation support. Yet 99.31% of registered MSMEs remain micro. This research asks why micro enterprises with growth potential do not cross to the next stage. Using published surveys and reports — SIDBI&rsquo;s nationwide survey of 2,097 MSMEs, NITI Aayog, TeamLease RegTech, the Economic Survey and Ministry of MSME data — it finds owners are trapped in a loop: 35% of surveyed micro enterprises remain unregistered due to low awareness and fear of regulatory scrutiny; only about 41% of registered MSMEs have ever accessed formal credit, with collateral, credit history and high interest rates blocking the rest; about ₹8.1 lakh crore is locked in delayed payments; and a typical manufacturing MSME carries 1,450+ compliance obligations costing ₹13–17 lakh a year. Schemes exist, but fragmented and under-utilised. Staying micro is therefore a safe decision, not a failure. The paper closes with a gap matrix — problem, existing solution, where it fails, and the real gap — and recommendations to connect solutions to the owner&rsquo;s actual growth decision.</p>
-        <div class="keywords" aria-label="Keywords">
-          <span>MSME</span><span>micro enterprises</span><span>compliance burden</span><span>credit gap</span><span>delayed payments</span><span>Udyam</span><span>formalisation</span><span>Viksit Bharat</span>
-        </div>
-        <div class="paper-actions">
-          <a class="btn-teal" href="https://zenodo.org/records/25537687" target="_blank" rel="noopener">Read on Zenodo ↗</a>
-          <a class="btn-outline" href="https://zenodo.org/records/25537687" target="_blank" rel="noopener">Download PDF on Zenodo ↓</a>
-          <a class="btn-outline" href="https://doi.org/10.5281/zenodo.25537687" target="_blank" rel="noopener">Open DOI ↗</a>
-        </div>
-        <div class="share-row" aria-label="Share this paper">
-          <span class="share-label">share this paper</span>
-          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fdoi.org%2F10.5281%2Fzenodo.25537687" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://wa.me/?text=Registered%20but%20Not%20Growing%20%E2%80%94%20Harisha%20S%0Ahttps%3A%2F%2Fdoi.org%2F10.5281%2Fzenodo.25537687" target="_blank" rel="noopener">WhatsApp</a>
-          <a href="https://twitter.com/intent/tweet?text=Registered%20but%20Not%20Growing%3A%20Why%20Micro%20Enterprises%20with%20Growth%20Potential%20Do%20Not%20Cross%20to%20the%20Next%20Stage%20%E2%80%94%20Harisha%20S&amp;url=https%3A%2F%2Fdoi.org%2F10.5281%2Fzenodo.25537687" target="_blank" rel="noopener">X</a>
-          <button type="button" data-copy="https://doi.org/10.5281/zenodo.25537687" data-copy-label="DOI copied">Copy DOI</button>
-        </div>
-      </article>
-    </section>
-
-    <section class="block" aria-label="The paper in full">
-      <div class="block-head"><h2>Registered but Not Growing — in full<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
-      <p class="block-sub">My first paper, read here plainly — introduction, method, findings, gap matrix, conclusion with recommendations, and references. The PDF is free to download on Zenodo. My second paper follows after it.</p>
-      <div class="full-text">
-        <h3>1. Introduction</h3>
-        <p>MSMEs contribute about <strong>31.1% of India&rsquo;s GDP</strong>, around 48.58% of exports, and livelihoods for roughly 32.8 crore people — the second-largest source of employment after agriculture. For Viksit Bharat 2047, MSMEs will need to contribute far more and create millions more jobs.</p>
-        <p>The structure, however, is stuck at the bottom. Micro enterprises are <strong>99.31% of registered MSMEs</strong>; small are 0.64% and medium 0.05%. By activity, trading units are the largest share, followed by services and manufacturing.</p>
-        <p>This does not mean 99% of micro enterprises failed to become small. The research question is narrower and more useful:</p>
-        <blockquote>Among micro enterprises that have growth potential or have attempted to expand, what prevents them from crossing to the next stage?</blockquote>
-
-        <h3>2. Method</h3>
-        <p>This is <strong>secondary-data research</strong>. Ten questions an owner survey would ask — registration, benefit awareness, expansion intention, loan experience, payment delays, compliance cost and scheme knowledge — were answered from published evidence: SIDBI (2025) survey of 2,097 MSMEs across 19 sectors, NITI Aayog with the Institute for Competitiveness (2025), TeamLease RegTech, <em>Decoding Compliance for Manufacturing MSMEs in India</em> (2025), the Economic Survey 2025–26, and Ministry of MSME / Udyam data. Findings were cross-checked across sources; where estimates differ (for example, the credit gap), ranges are reported.</p>
-
-        <h3>3. Findings</h3>
-        <h3>3.1 Registration without full participation</h3>
-        <p>Registrations rose from 2.5 crore (March 2024) to over 6.2 crore (March 2025) through Udyam and Udyam Assist. Yet SIDBI found about <strong>35% of surveyed micro enterprises remain unregistered</strong>, primarily due to lack of awareness of benefits and apprehension about regulatory scrutiny. Among registered units, benefit utilisation — CGTMSE credit, Samadhaan protection, tender preferences — remains well below eligibility. Registration is rising; participation is not rising at the same speed.</p>
-
-        <h3>3.2 The credit wall</h3>
-        <p>SIDBI estimates an addressable credit gap of about <strong>₹30 lakh crore</strong> (formal supply about ₹34 lakh crore against demand of about ₹64 lakh crore). Only about <strong>41% of registered MSMEs have ever accessed formal credit</strong>. Of those seeking credit, 13% were declined for insufficient collateral, 14% cited limited credit history, and 22% were discouraged by high interest rates before applying. Micro enterprises rely on informal credit at 12%, versus 2–3% for small and medium units. An unregistered firm cannot access formal credit or schemes; a firm without credit has little incentive to bear the cost of registration. The loop closes on itself.</p>
-
-        <h3>3.3 Delayed payments lock working capital</h3>
-        <p>Buyers must pay micro and small suppliers within 45 days. In practice, <strong>average invoice payment takes about 73 days</strong> although most invoices carry 0–30 day terms, and micro enterprises wait the longest. The Economic Survey 2025–26 estimates about <strong>₹8.1 lakh crore locked in delayed payments</strong>. A supplier paid late is effectively giving the buyer an interest-free loan, then borrowing informally to pay wages and buy material. Delayed payment is therefore not a separate problem from credit — it creates the credit need.</p>
-
-        <h3>3.4 Compliance eats the owner</h3>
-        <p>A typical single-unit manufacturing MSME faces <strong>over 1,450 regulatory obligations a year</strong> across labour, finance, safety and commercial laws — GST, EPF, factory inspection, pollution certificate, labour registers, TDS, shop licence and more — with 59 types of inspectors, 48 registers and 486 imprisonment clauses, many for procedural lapses. FY2024–25 alone saw 9,331 regulatory updates. No small owner can track this alone, so they hire CAs, company secretaries and consultants, costing <strong>₹13–17 lakh a year</strong>. Time and money meant for new products goes into documents; productivity is lost in cost and in attention. Researchers call this a &ldquo;formalisation tax&rdquo;: the moment a business grows and becomes formal, hundreds of compliances apply overnight, so staying small is a survival decision.</p>
-
-        <h3>3.5 Schemes exist; utilisation lags</h3>
-        <p>Government direction is correct: Udyam benefits, CGTMSE collateral-free loans up to ₹10 crore, 45-day payment protection through Samadhaan, RAMP modernisation support, GeM market access. But uptake is uneven — GeM is growing, CGTMSE uptake is low and needs awareness and bank push — and studies find awareness and utilisation remain the biggest gaps. Portal glitches, data mismatches, Aadhaar dependency and coordination failures mean schemes exist on paper while small enterprises still face difficulties.</p>
-      </div>
-    </section>
-
-    <section class="block" aria-label="Key findings">
-      <div class="block-head"><h2>Key findings — first paper<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
-      <p class="block-sub">What the evidence shows, in plain words.</p>
-      <div class="stats">
-        <div class="stat"><p class="num">99.31%</p><p>of registered MSMEs remain micro — small are 0.64%, medium 0.05%.</p></div>
-        <div class="stat"><p class="num">35%</p><p>of surveyed micro enterprises remain unregistered, mainly from low awareness and fear of regulatory scrutiny.</p></div>
-        <div class="stat"><p class="num">41%</p><p>of registered MSMEs have ever accessed formal credit; collateral, credit history and interest rates block the rest.</p></div>
-        <div class="stat"><p class="num">₹8.1 lakh crore</p><p>locked in delayed payments, squeezing the working capital owners need to expand.</p></div>
-        <div class="stat"><p class="num">1,450+</p><p>compliance obligations a year for a typical manufacturing MSME, costing ₹13–17 lakh annually.</p></div>
-      </div>
-      <p class="finding-note"><strong>The finding in one line:</strong> owners are not failing to grow because opportunities don&rsquo;t exist — they are trapped in a loop of non-registration, denied credit, late payment and compliance burden, so staying micro is the safe decision.</p>
-    </section>
-
-    <section class="block" aria-label="Gap matrix">
-      <div class="block-head"><h2>The gap matrix — first paper<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
-      <p class="block-sub">Problem → existing solution → where it fails → the real gap. The bigger gap is between these fragmented solutions and the actual growth decision an owner is trying to make.</p>
-      <div class="gap-wrap">
-        <table class="gap">
-          <thead><tr><th>Problem</th><th>Existing solution</th><th>Where it fails</th><th>Real gap</th></tr></thead>
-          <tbody>
-            <tr><td data-label="Problem">Fear of formalisation</td><td data-label="Existing solution">Free Udyam registration</td><td data-label="Where it fails">35% of surveyed micro enterprises still unregistered</td><td data-label="Real gap">Trust and benefit communication, not registration cost</td></tr>
-            <tr><td data-label="Problem">No collateral or credit history</td><td data-label="Existing solution">CGTMSE collateral-free loans</td><td data-label="Where it fails">Low uptake; bank underwriting still rejects</td><td data-label="Real gap">Cash-flow-based lending and application support</td></tr>
-            <tr><td data-label="Problem">Delayed payments</td><td data-label="Existing solution">45-day rule, Samadhaan, TReDS</td><td data-label="Where it fails">₹8.1 lakh crore still locked; fear of losing the buyer</td><td data-label="Real gap">Enforcement without relationship damage</td></tr>
-            <tr><td data-label="Problem">Compliance burden</td><td data-label="Existing solution">Digital portals, simplification</td><td data-label="Where it fails">1,450+ obligations; ₹13–17 lakh a year</td><td data-label="Real gap">Burden calculation before new rules; state harmonisation</td></tr>
-            <tr><td data-label="Problem">Market access</td><td data-label="Existing solution">GeM, export support</td><td data-label="Where it fails">Low awareness; digital adoption lag</td><td data-label="Real gap">Guided onboarding in local languages</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="block" aria-label="Conclusion and recommendations">
-      <div class="block-head"><h2>Conclusion &amp; recommendations — first paper<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
-      <p class="block-sub">Every research work should end here: what it found, and what should change.</p>
-      <div class="conclusion-panel">
-        <p class="lead">Owners are not failing to grow because opportunities do not exist. They are trapped in a loop — unregistered or under-utilising schemes, denied credit, paid late, and burdened by compliance — so <em>staying micro is the safe decision</em>.</p>
-        <ol class="rec-list">
-          <li><span><strong>Calculate burden before regulating.</strong> Before adding any new rule, government should calculate its time and financial burden on MSMEs; if cost exceeds benefit, simplify or avoid the rule.</span></li>
-          <li><span><strong>Copy best practices across states.</strong> Find the highest-burden areas (land, labour, transport), compare states, and adopt easier rules where they exist.</span></li>
-          <li><span><strong>Connect solutions to the growth decision.</strong> One guided path for an owner who wants to expand — registration, credit, payment protection and market access together — instead of separate portals.</span></li>
-          <li><span><strong>Cash-flow-based credit.</strong> Lend against receivables and transaction data, not only collateral and history.</span></li>
-          <li><span><strong>Awareness in the owner&rsquo;s language.</strong> Local-language, sector-specific onboarding and help desks, so schemes are understood and trusted.</span></li>
-        </ol>
-        <p class="close">The solution is not building another AI platform; those already exist. The need is connecting <strong>problem → existing solution → where it fails → the real gap</strong>, and closing that gap for owners ready to grow.</p>
-        <div class="paper-actions">
-          <a class="btn-teal" href="https://zenodo.org/records/25537687" target="_blank" rel="noopener">Download the PDF on Zenodo ↓</a>
-          <button class="btn-outline" type="button" data-copy="https://doi.org/10.5281/zenodo.25537687" data-copy-label="DOI copied">Copy DOI</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" aria-label="References">
-      <div class="block-head"><h2>References — first paper<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
-      <p class="block-sub">The published evidence this research is built on.</p>
-      <ul class="refs">
-        <li>SIDBI (2025). <em>Understanding Indian MSME Sector: Progress and Challenges</em> (survey of 2,097 MSMEs, with CRISIL Intelligence).</li>
-        <li>NITI Aayog &amp; Institute for Competitiveness (2025). <em>Enhancing Competitiveness of MSMEs in India</em>.</li>
-        <li>TeamLease RegTech (2025). <em>Decoding Compliance for Manufacturing MSMEs in India</em>.</li>
-        <li>Economic Survey 2025–26, Government of India.</li>
-        <li>Ministry of MSME / Udyam Registration Portal data.</li>
-        <li>TransUnion CIBIL &amp; SIDBI, MSME Pulse Report.</li>
-      </ul>
-    </section>
-
-
+    </article>
     <section class="block" aria-label="Second paper in full">
-      <div class="block-head"><h2>Reform on Paper, Burden at the Gate — in full<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
-      <p class="block-sub">My second paper, read here plainly — introduction, method, findings, key findings, gap matrix, conclusion with recommendations, limitations and references. The PDF is free to download on Zenodo.</p>
+      <div class="block-head"><h2>The paper in full<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
+      <p class="block-sub">Read here plainly — introduction, method, findings, key findings, gap matrix, conclusion with recommendations, limitations and references. The PDF is free to download on Zenodo.</p>
       <div class="full-text">
         <h3>1. Introduction</h3>
         <p>India has worked for more than a decade to make starting and running a business easier. The Business Reform Action Plan (BRAP), running since 2014 across seven editions, assesses states on business reforms, single-window systems and inspections, and the associated Regulatory Compliance Burden initiative claims more than 47,000 compliances reduced. ASSOCHAM&rsquo;s study of 18 states reported overlapping laws and single-window systems that do not always work as one window. TeamLease RegTech has counted more than 1,450 compliance obligations for a manufacturing MSME, but without ranking states against each other.</p>
@@ -724,8 +706,8 @@ html[data-theme="dark"] .toast{background:var(--teal-soft);color:var(--ink)}
       </div>
     </section>
 
-    <section class="block" aria-label="Key findings of second paper">
-      <div class="block-head"><h2>Key findings — second paper<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
+    <section class="block" aria-label="Key findings">
+      <div class="block-head"><h2>Key findings<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
       <p class="block-sub">What the official sources show, in plain words.</p>
       <div class="stats">
         <div class="stat"><p class="num">7 days vs 90 + 90</p><p>published factory-licence timeline — Maharashtra&rsquo;s conditional licence for a non-hazardous unit against Gujarat&rsquo;s 90 days for the plan and 90 days for the licence.</p></div>
@@ -737,8 +719,8 @@ html[data-theme="dark"] .toast{background:var(--teal-soft);color:var(--ink)}
       <p class="finding-note"><strong>The finding in one line:</strong> the same factory carries a different burden in each state, and the national reform category does not predict it — reform on paper is not the same as burden at the gate.</p>
     </section>
 
-    <section class="block" aria-label="Gap matrix of second paper">
-      <div class="block-head"><h2>The gap matrix — second paper<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
+    <section class="block" aria-label="Gap matrix">
+      <div class="block-head"><h2>The gap matrix<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
       <p class="block-sub">Problem → existing solution → where it fails → the real gap.</p>
       <div class="gap-wrap">
         <table class="gap">
@@ -755,8 +737,8 @@ html[data-theme="dark"] .toast{background:var(--teal-soft);color:var(--ink)}
       </div>
     </section>
 
-    <section class="block" aria-label="Conclusion and recommendations of second paper">
-      <div class="block-head"><h2>Conclusion &amp; recommendations — second paper<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
+    <section class="block" aria-label="Conclusion and recommendations">
+      <div class="block-head"><h2>Conclusion &amp; recommendations<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
       <p class="block-sub">Every research work should end here: what it found, and what should change.</p>
       <div class="conclusion-panel">
         <p class="lead">The same 15-worker unit does not carry the same burden in the four states, and these owner-level facts do not follow the BRAP order. Reform implementation and owner burden are different measurements — <em>both are needed</em>.</p>
@@ -784,8 +766,8 @@ html[data-theme="dark"] .toast{background:var(--teal-soft);color:var(--ink)}
       </div>
     </section>
 
-    <section class="block" aria-label="References of second paper">
-      <div class="block-head"><h2>References — second paper<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
+    <section class="block" aria-label="References">
+      <div class="block-head"><h2>References<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
       <p class="block-sub">Official sources accessed December 2026. Background studies: DPIIT Business Reform Action Plan and Regulatory Compliance Burden initiative; ASSOCHAM, <em>Ease of Doing Business in Indian States Phase II</em>; TeamLease RegTech manufacturing-MSME compliance count.</p>
       <ul class="refs">
         <li>Press Information Bureau. BRAP 2024, Udyog Samagam 2025 (434 reform points). <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2188992&amp;reg=3&amp;lang=2" target="_blank" rel="noopener">pib.gov.in</a></li>
@@ -816,30 +798,151 @@ html[data-theme="dark"] .toast{background:var(--teal-soft);color:var(--ink)}
       <p class="finding-note"><strong>Evidence note.</strong> Figures marked &ldquo;Not verified&rdquo; or &ldquo;Partial&rdquo; were not retrieved, or were conflicting or conditional, in official sources accessed in December 2026. They are excluded from the sub-indices and must be re-checked against the issuing department before operational use.</p>
     </section>
 
-    <section class="block" aria-label="Research works">
-      <div class="block-head"><h2>Research works<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
-      <p class="block-sub">Each completed work, newest first.</p>
-      <a class="work-row" href="https://zenodo.org/records/25540545" target="_blank" rel="noopener">
-        <span class="year">2026</span>
-        <span class="body"><h3>Reform on Paper, Burden at the Gate: How Compliance Differs for the Same Small Manufacturing Unit Across Four Indian States</h3><span class="desc">Working paper · Zenodo · DOI 10.5281/zenodo.25540545</span></span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="work-row" href="https://zenodo.org/records/25537687" target="_blank" rel="noopener">
-        <span class="year">2026</span>
-        <span class="body"><h3>Registered but Not Growing: Why Micro Enterprises with Growth Potential Do Not Cross to the Next Stage</h3><span class="desc">Working paper · Zenodo · DOI 10.5281/zenodo.25537687</span></span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-    </section>
-
-    <section class="block" aria-label="Papers and citation">
+    <section class="block" aria-label="How to cite this paper">
       <div class="block-head"><h2>How to cite<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
-      <p class="block-sub">Both papers are openly available on Zenodo under CC BY 4.0.</p>
+      <p class="block-sub">This paper is openly available on Zenodo under CC BY 4.0.</p>
       <p class="citation">Harisha S (2026). <em>Reform on Paper, Burden at the Gate: How Compliance Differs for the Same Small Manufacturing Unit Across Four Indian States.</em> Working paper, Zenodo. <a href="https://doi.org/10.5281/zenodo.25540545" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25540545</a></p>
       <div class="citation-actions">
         <button class="btn-teal" type="button" data-copy="Harisha S (2026). Reform on Paper, Burden at the Gate: How Compliance Differs for the Same Small Manufacturing Unit Across Four Indian States. Working paper, Zenodo. https://doi.org/10.5281/zenodo.25540545" data-copy-label="Citation copied">Copy citation</button>
         <a class="btn-outline" href="https://zenodo.org/records/25540545" target="_blank" rel="noopener">Read / download on Zenodo ↗</a>
       </div>
-      <p class="citation" id="citationText">Harisha S (2026). <em>Registered but Not Growing: Why Micro Enterprises with Growth Potential Do Not Cross to the Next Stage.</em> Working paper, Zenodo. <a href="https://doi.org/10.5281/zenodo.25537687" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25537687</a></p>
+      <div class="share-row" aria-label="Share this paper">
+        <span class="share-label">share this paper</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fdoi.org%2F10.5281%2Fzenodo.25540545" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://wa.me/?text=Reform%20on%20Paper%2C%20Burden%20at%20the%20Gate%20%E2%80%94%20Harisha%20S%0Ahttps%3A%2F%2Fdoi.org%2F10.5281%2Fzenodo.25540545" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://twitter.com/intent/tweet?text=Reform%20on%20Paper%2C%20Burden%20at%20the%20Gate%20%E2%80%94%20Harisha%20S&amp;url=https%3A%2F%2Fdoi.org%2F10.5281%2Fzenodo.25540545" target="_blank" rel="noopener">X</a>
+        <button type="button" data-copy="https://doi.org/10.5281/zenodo.25540545" data-copy-label="DOI copied">Copy DOI</button>
+      </div>
+    </section>
+    <p style="margin-top:44px"><a class="back-link" href="#/research">← Back to all research</a></p>
+  </div>
+</section>
+
+<!-- ================= PAPER 01 ================= -->
+<section class="page" id="page-paper-registered" aria-label="Registered but Not Growing">
+  <div class="col">
+    <a class="back-link" href="#/research">← Back to all research</a>
+    <article class="paper paper-card accent-coral paper-detail-head">
+      <p class="paper-no">PAPER 01</p>
+      <div class="paper-meta" style="margin-top:12px">
+        <span class="tag">working paper</span>
+        <span class="tag teal">Zenodo</span>
+        <span class="tag amber">December 2026</span>
+      </div>
+      <h1><em>Registered but Not Growing</em>: Why Micro Enterprises with Growth Potential Do Not Cross to the Next Stage</h1>
+      <p class="byline"><strong>Harisha S</strong> · B.Tech, Artificial Intelligence &amp; Data Science, Saveetha Engineering College, Chennai</p>
+      <p class="doi-line">DOI: <a href="https://doi.org/10.5281/zenodo.25537687" target="_blank" rel="noopener">10.5281/zenodo.25537687</a></p>
+        <h4>Abstract</h4>
+        <p class="abstract">India offers micro, small and medium enterprises (MSMEs) many opportunities to expand: collateral-free credit, delayed-payment protection, government procurement access and modernisation support. Yet 99.31% of registered MSMEs remain micro. This research asks why micro enterprises with growth potential do not cross to the next stage. Using published surveys and reports — SIDBI&rsquo;s nationwide survey of 2,097 MSMEs, NITI Aayog, TeamLease RegTech, the Economic Survey and Ministry of MSME data — it finds owners are trapped in a loop: 35% of surveyed micro enterprises remain unregistered due to low awareness and fear of regulatory scrutiny; only about 41% of registered MSMEs have ever accessed formal credit, with collateral, credit history and high interest rates blocking the rest; about ₹8.1 lakh crore is locked in delayed payments; and a typical manufacturing MSME carries 1,450+ compliance obligations costing ₹13–17 lakh a year. Schemes exist, but fragmented and under-utilised. Staying micro is therefore a safe decision, not a failure. The paper closes with a gap matrix — problem, existing solution, where it fails, and the real gap — and recommendations to connect solutions to the owner&rsquo;s actual growth decision.</p>
+        <div class="keywords" aria-label="Keywords">
+          <span>MSME</span><span>micro enterprises</span><span>compliance burden</span><span>credit gap</span><span>delayed payments</span><span>Udyam</span><span>formalisation</span><span>Viksit Bharat</span>
+        </div>
+        <div class="paper-actions">
+          <a class="btn-teal" href="https://zenodo.org/records/25537687" target="_blank" rel="noopener">Read on Zenodo ↗</a>
+          <a class="btn-outline" href="https://zenodo.org/records/25537687" target="_blank" rel="noopener">Download PDF on Zenodo ↓</a>
+          <a class="btn-outline" href="https://doi.org/10.5281/zenodo.25537687" target="_blank" rel="noopener">Open DOI ↗</a>
+          <button class="btn-outline" type="button" data-copy="Harisha S (2026). Registered but Not Growing: Why Micro Enterprises with Growth Potential Do Not Cross to the Next Stage. Working paper, Zenodo. https://doi.org/10.5281/zenodo.25537687" data-copy-label="Citation copied">Copy citation</button>
+        </div>
+    </article>
+    <section class="block" aria-label="The paper in full">
+      <div class="block-head"><h2>The paper in full<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
+      <p class="block-sub">Read here plainly — introduction, method, findings, gap matrix, conclusion with recommendations, and references. The PDF is free to download on Zenodo.</p>
+      <div class="full-text">
+        <h3>1. Introduction</h3>
+        <p>MSMEs contribute about <strong>31.1% of India&rsquo;s GDP</strong>, around 48.58% of exports, and livelihoods for roughly 32.8 crore people — the second-largest source of employment after agriculture. For Viksit Bharat 2047, MSMEs will need to contribute far more and create millions more jobs.</p>
+        <p>The structure, however, is stuck at the bottom. Micro enterprises are <strong>99.31% of registered MSMEs</strong>; small are 0.64% and medium 0.05%. By activity, trading units are the largest share, followed by services and manufacturing.</p>
+        <p>This does not mean 99% of micro enterprises failed to become small. The research question is narrower and more useful:</p>
+        <blockquote>Among micro enterprises that have growth potential or have attempted to expand, what prevents them from crossing to the next stage?</blockquote>
+
+        <h3>2. Method</h3>
+        <p>This is <strong>secondary-data research</strong>. Ten questions an owner survey would ask — registration, benefit awareness, expansion intention, loan experience, payment delays, compliance cost and scheme knowledge — were answered from published evidence: SIDBI (2025) survey of 2,097 MSMEs across 19 sectors, NITI Aayog with the Institute for Competitiveness (2025), TeamLease RegTech, <em>Decoding Compliance for Manufacturing MSMEs in India</em> (2025), the Economic Survey 2025–26, and Ministry of MSME / Udyam data. Findings were cross-checked across sources; where estimates differ (for example, the credit gap), ranges are reported.</p>
+
+        <h3>3. Findings</h3>
+        <h3>3.1 Registration without full participation</h3>
+        <p>Registrations rose from 2.5 crore (March 2024) to over 6.2 crore (March 2025) through Udyam and Udyam Assist. Yet SIDBI found about <strong>35% of surveyed micro enterprises remain unregistered</strong>, primarily due to lack of awareness of benefits and apprehension about regulatory scrutiny. Among registered units, benefit utilisation — CGTMSE credit, Samadhaan protection, tender preferences — remains well below eligibility. Registration is rising; participation is not rising at the same speed.</p>
+
+        <h3>3.2 The credit wall</h3>
+        <p>SIDBI estimates an addressable credit gap of about <strong>₹30 lakh crore</strong> (formal supply about ₹34 lakh crore against demand of about ₹64 lakh crore). Only about <strong>41% of registered MSMEs have ever accessed formal credit</strong>. Of those seeking credit, 13% were declined for insufficient collateral, 14% cited limited credit history, and 22% were discouraged by high interest rates before applying. Micro enterprises rely on informal credit at 12%, versus 2–3% for small and medium units. An unregistered firm cannot access formal credit or schemes; a firm without credit has little incentive to bear the cost of registration. The loop closes on itself.</p>
+
+        <h3>3.3 Delayed payments lock working capital</h3>
+        <p>Buyers must pay micro and small suppliers within 45 days. In practice, <strong>average invoice payment takes about 73 days</strong> although most invoices carry 0–30 day terms, and micro enterprises wait the longest. The Economic Survey 2025–26 estimates about <strong>₹8.1 lakh crore locked in delayed payments</strong>. A supplier paid late is effectively giving the buyer an interest-free loan, then borrowing informally to pay wages and buy material. Delayed payment is therefore not a separate problem from credit — it creates the credit need.</p>
+
+        <h3>3.4 Compliance eats the owner</h3>
+        <p>A typical single-unit manufacturing MSME faces <strong>over 1,450 regulatory obligations a year</strong> across labour, finance, safety and commercial laws — GST, EPF, factory inspection, pollution certificate, labour registers, TDS, shop licence and more — with 59 types of inspectors, 48 registers and 486 imprisonment clauses, many for procedural lapses. FY2024–25 alone saw 9,331 regulatory updates. No small owner can track this alone, so they hire CAs, company secretaries and consultants, costing <strong>₹13–17 lakh a year</strong>. Time and money meant for new products goes into documents; productivity is lost in cost and in attention. Researchers call this a &ldquo;formalisation tax&rdquo;: the moment a business grows and becomes formal, hundreds of compliances apply overnight, so staying small is a survival decision.</p>
+
+        <h3>3.5 Schemes exist; utilisation lags</h3>
+        <p>Government direction is correct: Udyam benefits, CGTMSE collateral-free loans up to ₹10 crore, 45-day payment protection through Samadhaan, RAMP modernisation support, GeM market access. But uptake is uneven — GeM is growing, CGTMSE uptake is low and needs awareness and bank push — and studies find awareness and utilisation remain the biggest gaps. Portal glitches, data mismatches, Aadhaar dependency and coordination failures mean schemes exist on paper while small enterprises still face difficulties.</p>
+      </div>
+    </section>
+
+    <section class="block" aria-label="Key findings">
+      <div class="block-head"><h2>Key findings<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
+      <p class="block-sub">What the evidence shows, in plain words.</p>
+      <div class="stats">
+        <div class="stat"><p class="num">99.31%</p><p>of registered MSMEs remain micro — small are 0.64%, medium 0.05%.</p></div>
+        <div class="stat"><p class="num">35%</p><p>of surveyed micro enterprises remain unregistered, mainly from low awareness and fear of regulatory scrutiny.</p></div>
+        <div class="stat"><p class="num">41%</p><p>of registered MSMEs have ever accessed formal credit; collateral, credit history and interest rates block the rest.</p></div>
+        <div class="stat"><p class="num">₹8.1 lakh crore</p><p>locked in delayed payments, squeezing the working capital owners need to expand.</p></div>
+        <div class="stat"><p class="num">1,450+</p><p>compliance obligations a year for a typical manufacturing MSME, costing ₹13–17 lakh annually.</p></div>
+      </div>
+      <p class="finding-note"><strong>The finding in one line:</strong> owners are not failing to grow because opportunities don&rsquo;t exist — they are trapped in a loop of non-registration, denied credit, late payment and compliance burden, so staying micro is the safe decision.</p>
+    </section>
+
+    <section class="block" aria-label="Gap matrix">
+      <div class="block-head"><h2>The gap matrix<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
+      <p class="block-sub">Problem → existing solution → where it fails → the real gap. The bigger gap is between these fragmented solutions and the actual growth decision an owner is trying to make.</p>
+      <div class="gap-wrap">
+        <table class="gap">
+          <thead><tr><th>Problem</th><th>Existing solution</th><th>Where it fails</th><th>Real gap</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Problem">Fear of formalisation</td><td data-label="Existing solution">Free Udyam registration</td><td data-label="Where it fails">35% of surveyed micro enterprises still unregistered</td><td data-label="Real gap">Trust and benefit communication, not registration cost</td></tr>
+            <tr><td data-label="Problem">No collateral or credit history</td><td data-label="Existing solution">CGTMSE collateral-free loans</td><td data-label="Where it fails">Low uptake; bank underwriting still rejects</td><td data-label="Real gap">Cash-flow-based lending and application support</td></tr>
+            <tr><td data-label="Problem">Delayed payments</td><td data-label="Existing solution">45-day rule, Samadhaan, TReDS</td><td data-label="Where it fails">₹8.1 lakh crore still locked; fear of losing the buyer</td><td data-label="Real gap">Enforcement without relationship damage</td></tr>
+            <tr><td data-label="Problem">Compliance burden</td><td data-label="Existing solution">Digital portals, simplification</td><td data-label="Where it fails">1,450+ obligations; ₹13–17 lakh a year</td><td data-label="Real gap">Burden calculation before new rules; state harmonisation</td></tr>
+            <tr><td data-label="Problem">Market access</td><td data-label="Existing solution">GeM, export support</td><td data-label="Where it fails">Low awareness; digital adoption lag</td><td data-label="Real gap">Guided onboarding in local languages</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" aria-label="Conclusion and recommendations">
+      <div class="block-head"><h2>Conclusion &amp; recommendations<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
+      <p class="block-sub">Every research work should end here: what it found, and what should change.</p>
+      <div class="conclusion-panel">
+        <p class="lead">Owners are not failing to grow because opportunities do not exist. They are trapped in a loop — unregistered or under-utilising schemes, denied credit, paid late, and burdened by compliance — so <em>staying micro is the safe decision</em>.</p>
+        <ol class="rec-list">
+          <li><span><strong>Calculate burden before regulating.</strong> Before adding any new rule, government should calculate its time and financial burden on MSMEs; if cost exceeds benefit, simplify or avoid the rule.</span></li>
+          <li><span><strong>Copy best practices across states.</strong> Find the highest-burden areas (land, labour, transport), compare states, and adopt easier rules where they exist.</span></li>
+          <li><span><strong>Connect solutions to the growth decision.</strong> One guided path for an owner who wants to expand — registration, credit, payment protection and market access together — instead of separate portals.</span></li>
+          <li><span><strong>Cash-flow-based credit.</strong> Lend against receivables and transaction data, not only collateral and history.</span></li>
+          <li><span><strong>Awareness in the owner&rsquo;s language.</strong> Local-language, sector-specific onboarding and help desks, so schemes are understood and trusted.</span></li>
+        </ol>
+        <p class="close">The solution is not building another AI platform; those already exist. The need is connecting <strong>problem → existing solution → where it fails → the real gap</strong>, and closing that gap for owners ready to grow.</p>
+        <div class="paper-actions">
+          <a class="btn-teal" href="https://zenodo.org/records/25537687" target="_blank" rel="noopener">Download the PDF on Zenodo ↓</a>
+          <button class="btn-outline" type="button" data-copy="https://doi.org/10.5281/zenodo.25537687" data-copy-label="DOI copied">Copy DOI</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-label="References">
+      <div class="block-head"><h2>References<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
+      <p class="block-sub">The published evidence this research is built on.</p>
+      <ul class="refs">
+        <li>SIDBI (2025). <em>Understanding Indian MSME Sector: Progress and Challenges</em> (survey of 2,097 MSMEs, with CRISIL Intelligence).</li>
+        <li>NITI Aayog &amp; Institute for Competitiveness (2025). <em>Enhancing Competitiveness of MSMEs in India</em>.</li>
+        <li>TeamLease RegTech (2025). <em>Decoding Compliance for Manufacturing MSMEs in India</em>.</li>
+        <li>Economic Survey 2025–26, Government of India.</li>
+        <li>Ministry of MSME / Udyam Registration Portal data.</li>
+        <li>TransUnion CIBIL &amp; SIDBI, MSME Pulse Report.</li>
+      </ul>
+    </section>
+
+
+    <section class="block" aria-label="How to cite this paper">
+      <div class="block-head"><h2>How to cite<span class="accent">.</span></h2><span class="rule" aria-hidden="true"></span></div>
+      <p class="block-sub">This paper is openly available on Zenodo under CC BY 4.0.</p>
+      <p class="citation">Harisha S (2026). <em>Registered but Not Growing: Why Micro Enterprises with Growth Potential Do Not Cross to the Next Stage.</em> Working paper, Zenodo. <a href="https://doi.org/10.5281/zenodo.25537687" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25537687</a></p>
       <div class="citation-actions">
         <button class="btn-teal" type="button" data-copy="Harisha S (2026). Registered but Not Growing: Why Micro Enterprises with Growth Potential Do Not Cross to the Next Stage. Working paper, Zenodo. https://doi.org/10.5281/zenodo.25537687" data-copy-label="Citation copied">Copy citation</button>
         <a class="btn-outline" href="https://zenodo.org/records/25537687" target="_blank" rel="noopener">Read / download on Zenodo ↗</a>
@@ -848,10 +951,11 @@ html[data-theme="dark"] .toast{background:var(--teal-soft);color:var(--ink)}
         <span class="share-label">share this paper</span>
         <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fdoi.org%2F10.5281%2Fzenodo.25537687" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://wa.me/?text=Registered%20but%20Not%20Growing%20%E2%80%94%20Harisha%20S%0Ahttps%3A%2F%2Fdoi.org%2F10.5281%2Fzenodo.25537687" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="https://twitter.com/intent/tweet?text=Registered%20but%20Not%20Growing%3A%20Why%20Micro%20Enterprises%20with%20Growth%20Potential%20Do%20Not%20Cross%20to%20the%20Next%20Stage%20%E2%80%94%20Harisha%20S&amp;url=https%3A%2F%2Fdoi.org%2F10.5281%2Fzenodo.25537687" target="_blank" rel="noopener">X</a>
+        <a href="https://twitter.com/intent/tweet?text=Registered%20but%20Not%20Growing%20%E2%80%94%20Harisha%20S&amp;url=https%3A%2F%2Fdoi.org%2F10.5281%2Fzenodo.25537687" target="_blank" rel="noopener">X</a>
         <button type="button" data-copy="https://doi.org/10.5281/zenodo.25537687" data-copy-label="DOI copied">Copy DOI</button>
       </div>
     </section>
+    <p style="margin-top:44px"><a class="back-link" href="#/research">← Back to all research</a></p>
   </div>
 </section>
 
@@ -921,10 +1025,12 @@ html[data-theme="dark"] .toast{background:var(--teal-soft);color:var(--ink)}
   });
 
   /* page views: Home, Research, Contact */
-  var routes = { "": "home", "/": "home", "/research": "research", "/contact": "contact" };
+  var routes = { "": "home", "/": "home", "/research": "research", "/research/reform-on-paper": "paper-reform", "/research/registered-but-not-growing": "paper-registered", "/contact": "contact" };
   var titles = {
     "home": "Harisha S — Research",
     "research": "Research — Harisha S",
+    "paper-reform": "Reform on Paper, Burden at the Gate — Harisha S",
+    "paper-registered": "Registered but Not Growing — Harisha S",
     "contact": "Contact — Harisha S"
   };
 
@@ -942,7 +1048,8 @@ html[data-theme="dark"] .toast{background:var(--teal-soft);color:var(--ink)}
     document.title = titles[name] || titles.home;
     var links = document.querySelectorAll("[data-route]");
     for (var j = 0; j < links.length; j++){
-      var on = links[j].getAttribute("data-route") === name;
+      var navName = (name === "paper-reform" || name === "paper-registered") ? "research" : name;
+      var on = links[j].getAttribute("data-route") === navName;
       links[j].classList.toggle("active", on);
       if (on) links[j].setAttribute("aria-current", "page");
       else links[j].removeAttribute("aria-current");
